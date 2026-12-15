@@ -1,4 +1,38 @@
 {
+  "channels": {
+    "section": "Proyectos personales",
+    "discover": "Conoce el proyecto",
+    "why": "¿Por qué empecé {name}?",
+    "actions": {
+      "suggest": "Sugerir un tema",
+      "collaborate": "Proponer una colaboración",
+      "watch": "Ver el Reel",
+      "debate": "Debatir en Instagram"
+    },
+    "pieces": {
+      "lopes": "¿Era necesario este nocaut?"
+    },
+    "projects": {
+      "dev": {
+        "subtitle": "Pinceladas de software",
+        "summary": "Mi proyecto de divulgación sobre los sistemas que usamos todos los días. Aquí pruebo herramientas, exploro qué hay detrás de las apps y cuento qué cambia para ti cuando aparece algo nuevo.",
+        "intro": "¿Cómo sabe una app qué recomendarte? ¿Qué pasa con tus archivos cuando los subes a la nube? En cada pincelada parto de una pregunta cotidiana y busco cómo poner la respuesta a prueba.",
+        "story": "Uso software todos los días y, aun siendo ingeniero, seguido me encuentro preguntándome «¿por qué hace eso?». Empecé Betooxx Dev para compartir esas preguntas y poner las respuestas a prueba. Me gustaría que entender cómo funciona una app o qué le estás delegando a una IA fuera parte de la cultura general. Que la próxima vez que abras esa herramienta sepas qué probar, qué decidir o qué cuestionar.",
+        "question": "¿Qué sistema te gustaría entender mejor?",
+        "invite": "Cuéntame por mensaje directo qué app o herramienta te dejó con la duda.",
+        "seo": "Descubre cómo funcionan las apps y la IA que usas a diario. Experimentos y preguntas de Alberto Avendaño sobre ingeniería de software."
+      },
+      "mma": {
+        "subtitle": "Hablemos de UFC",
+        "summary": "Sigo la UFC y siempre me quedo con ganas de platicar de la pelea. Aquí comparto mis opiniones, las historias que me enganchan y las preguntas que me dejó la cartelera.",
+        "intro": "Las conversaciones de MMA que siempre he querido tener. Te cuento cómo veo una pelea, qué me hizo cambiar de opinión o por qué me importa la historia de un peleador.",
+        "story": "A veces se acaba la cartelera y yo todavía tengo para otra hora de conversación. Empecé Betooxx MMA porque me faltaba con quién hablar a fondo de este deporte. Te cuento cómo vi la pelea y quiero saber qué viste tú que a mí se me escapó.",
+        "question": "¿Tú cómo lo ves?",
+        "invite": "Cuéntame en Instagram qué momento de la pelea te hizo cambiar de opinión.",
+        "seo": "Hablemos de UFC entre aficionados. Opiniones, historias de peleadores y preguntas de Alberto Avendaño para seguir la conversación después de la cartelera."
+      }
+    }
+  },
   "metadata": {
     "title": "Alberto Avendaño | Ingeniero de Software",
     "description": "Sitio web de Alberto Avendaño, ingeniero de software especializado en productos digitales, sistemas internos y mejora operativa para organizaciones.",

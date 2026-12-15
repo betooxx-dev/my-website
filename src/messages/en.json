@@ -1,4 +1,38 @@
 {
+  "channels": {
+    "section": "Personal projects",
+    "discover": "Explore the project",
+    "why": "Why did I start {name}?",
+    "actions": {
+      "suggest": "Suggest a topic",
+      "collaborate": "Propose a collaboration",
+      "watch": "Watch the Reel",
+      "debate": "Join the debate on Instagram"
+    },
+    "pieces": {
+      "lopes": "Was this knockout necessary?"
+    },
+    "projects": {
+      "dev": {
+        "subtitle": "Brushstrokes of software",
+        "summary": "My project about the systems we use every day. I try out tools, explore what goes on behind the scenes in apps and explain what changes for you when something new comes along.",
+        "intro": "How does an app know what to recommend? What happens to your files when you upload them to the cloud? Each brushstroke starts with an everyday question and a way to test the answer.",
+        "story": "I use software every day, and even as an engineer I often find myself asking, “Why does it do that?” I started Betooxx Dev to share those questions and put the answers to the test. I’d love for everyone to understand how an app works or what they’re handing over to AI. That way, the next time you open that tool, you’ll know what to try, what to decide and what to question.",
+        "question": "What system would you like to understand better?",
+        "invite": "Send me a DM about an app or tool that left you wondering.",
+        "seo": "Explore how everyday apps and AI work through software engineering questions and experiments with Alberto Avendaño."
+      },
+      "mma": {
+        "subtitle": "Let’s talk UFC",
+        "summary": "I follow the UFC and I always want to keep talking after the fight. Here I share my takes, the stories that draw me in and the questions I’m left with after each card.",
+        "intro": "The MMA conversations I’ve always wanted to have. I’ll tell you how I see a fight, what changed my mind or why a fighter’s story matters to me.",
+        "story": "Sometimes the card ends and I’ve still got another hour of conversation in me. I started Betooxx MMA because I wanted someone to talk to about this sport in depth. I’ll tell you how I saw the fight, and I want to hear what you noticed that I missed.",
+        "question": "What’s your take?",
+        "invite": "Tell me on Instagram which moment in the fight changed your mind.",
+        "seo": "Let’s talk UFC, fan to fan. Alberto Avendaño shares opinions, fighter stories and questions to keep the conversation going after the card."
+      }
+    }
+  },
   "metadata": {
     "title": "Alberto Avendaño | Software Engineer",
     "description": "Alberto Avendaño's website: software engineering, digital products, internal systems, and operational improvement for teams and organizations.",
