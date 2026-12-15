@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { channels } from "@/config/channels";
 import { env } from "@/env";
 import { isPublicBlogEnabled } from "@/features/blog/public-policy";
 import { getPublishedPosts } from "@/features/blog/queries";
@@ -13,7 +14,10 @@ const staticRoutes =
     : ([""] as const);
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticEntries: MetadataRoute.Sitemap = staticRoutes.flatMap((route) =>
+  const staticEntries: MetadataRoute.Sitemap = [
+    ...staticRoutes,
+    ...channels.map(({ slug }) => `/${slug}`),
+  ].flatMap((route) =>
     locales.map((locale) => ({
       url: `${base}${localizedPath(locale, route || "/")}`,
       alternates: {

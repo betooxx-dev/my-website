@@ -179,3 +179,10 @@ Acceso en `http://localhost:3000/studio/login`:
 `NODE_ENV=development`. Configura el único usuario local de Studio y preserva las
 credenciales anteriores en `.env.local.studio-user-backup` (ignorado por Git).
 Conserva la API key y el secreto de sesión existentes. Nunca configura producción.
+
+## Proyectos personales
+
+1. Añade una entrada en `src/config/channels.ts` con nombre, slug en minúsculas, orden, visibilidad, categoría SEO, clave de textos, color con contraste sobre blanco, perfiles y acciones. El primer botón es el principal. Evita rutas existentes, idiomas y el prefijo `api` que excluye el proxy.
+2. Completa `channels.projects.<clave>` en `src/messages/es.json` y `en.json`. Añade las etiquetas nuevas en `channels.actions`. Para destacar una publicación confirmada, configura `featured` con su URL, la etiqueta y una clave de título en `channels.pieces`. Sin ella se conserva el perfil.
+3. Si tienes una ilustración propia, guarda una imagen de 1200 × 630 en `public/channels/` y usa su ruta pública en `image`. Se reutiliza en portada, detalle y Open Graph.
+4. Ejecuta los controles y recompila. Comprueba `/<slug>`, `/en/<slug>` y `/sitemap.xml`. Con `visible: false` se excluye el canal de esas rutas y de la portada. La visibilidad no protege archivos públicos ni traducciones privadas.

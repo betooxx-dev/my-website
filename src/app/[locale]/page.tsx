@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import ChannelsSection from "@/components/features/channels/ChannelsSection";
 import AboutSection from "@/components/features/home/AboutSection";
 import CertificationsSection from "@/components/features/home/CertificationsSection";
 import ContactSection from "@/components/features/home/ContactSection";
@@ -98,6 +99,7 @@ export default async function Home({ params }: HomePageProps) {
         <HeroSection />
         <ExperienceSection />
         <ProjectsSection />
+        <ChannelsSection />
         <AboutSection />
         <CertificationsSection />
         <ContactSection />
