@@ -3,10 +3,10 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import ChannelsSection from "@/components/features/channels/ChannelsSection";
 import AboutSection from "@/components/features/home/AboutSection";
 import CertificationsSection from "@/components/features/home/CertificationsSection";
+import CompanyStrip from "@/components/features/home/CompanyStrip";
 import ContactSection from "@/components/features/home/ContactSection";
 import ExperienceSection from "@/components/features/home/ExperienceSection";
 import HeroSection from "@/components/features/home/HeroSection";
-import ProjectsSection from "@/components/features/home/ProjectsSection";
 import { siteProfile, siteSocialUrls } from "@/config/site-profile";
 import { env } from "@/env";
 import { localizedPath } from "@/i18n/paths";
@@ -97,8 +97,8 @@ export default async function Home({ params }: HomePageProps) {
       />
       <main>
         <HeroSection />
+        <CompanyStrip />
         <ExperienceSection />
-        <ProjectsSection />
         <ChannelsSection />
         <AboutSection />
         <CertificationsSection />

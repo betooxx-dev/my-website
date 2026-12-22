@@ -5,6 +5,11 @@ export function isPublicBlogEnabled(nodeEnv: string | undefined): boolean {
   return true;
 }
 
+/** The blog stays reachable by URL, but production does not link to it yet. */
+export function isBlogLinkVisible(nodeEnv: string | undefined): boolean {
+  return isPublicBlogEnabled(nodeEnv) && nodeEnv !== "production";
+}
+
 export function getPublicBlogRedirect(
   pathname: string,
   nodeEnv: string | undefined,

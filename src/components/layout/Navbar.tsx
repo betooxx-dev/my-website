@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { env } from "@/env";
-import { isPublicBlogEnabled } from "@/features/blog/public-policy";
+import { isBlogLinkVisible } from "@/features/blog/public-policy";
 import NavbarClient from "./NavbarClient";
 
 export default async function Navbar() {
@@ -8,9 +8,9 @@ export default async function Navbar() {
 
   const links = [
     { href: "#experience", label: t("experience") },
-    { href: "#projects", label: t("projects") },
+    { href: "#personal-projects", label: t("projects") },
     { href: "#certifications", label: t("certifications") },
-    ...(isPublicBlogEnabled(env.NODE_ENV)
+    ...(isBlogLinkVisible(env.NODE_ENV)
       ? [{ href: "/blog", label: t("blog") }]
       : []),
   ];

@@ -35,7 +35,7 @@
   },
   "metadata": {
     "title": "Alberto Avendaño | Software Engineer",
-    "description": "Alberto Avendaño's website: software engineering, digital products, internal systems, and operational improvement for teams and organizations.",
+    "description": "I'm Alberto Avendaño, a software engineer. I build web products, integrations and AI tools that take repetitive work off people's plates.",
     "siteLabel": "WEBSITE"
   },
   "navbar": {
@@ -50,59 +50,73 @@
   "hero": {
     "greeting": "Hi, I'm",
     "name": "Alberto Avendaño",
-    "title": "Software Engineer",
-    "subtitle": "I design and build digital products, internal systems, and web experiences that turn complex operations into clear, maintainable software.",
-    "primaryCta": "See projects",
-    "secondaryCta": "Email me",
+    "title": "Software engineer",
+    "subtitle": "I build web products, integrations and AI tools that take repetitive work off people's plates. Before I write any code, I like to understand how the whole process works.",
+    "primaryCta": "See my work",
+    "secondaryCta": "Get in touch",
     "bannerAlt": "Photo of Alberto in Ireland",
     "portraitLabel": "Cliffs of Moher, Ireland · 2025"
   },
   "experience": {
-    "sectionTitle": "Companies I've worked with"
-  },
-  "projects": {
-    "sectionTitle": "Selected work",
-    "loaderLabel": "A kiwi walking while the projects are being updated",
-    "statusLabel": "Work in progress",
-    "statusTitle": "Projects are being updated",
-    "statusDescription": "I'm preparing new case studies to better show the process, decisions, and impact behind each project."
+    "companiesLabel": "Companies I've worked with",
+    "sectionTitle": "What I've worked on",
+    "description": "The problem at each place and the part I took on.",
+    "cases": {
+      "aeromexico": {
+        "role": "AI Engineer · 2026",
+        "title": "AI agents with clear limits",
+        "body": "An agent that talks to people also has to know when to stop. I migrated one to AWS AgentCore, validated in development, and worked on the checks that review what comes in and what goes out before it uses a tool or gives an answer."
+      },
+      "handbook": {
+        "role": "AI Full Stack Engineer · 2026",
+        "title": "Business processes that run on AI and people",
+        "body": "The information behind a single process was scattered across emails, PDFs, ERPs and CRMs. I connected Outlook, Odoo and Zoho to the platform and worked on the engine that runs each step, so you can always tell what happened and who's up next."
+      },
+      "agora": {
+        "role": "Full Stack Engineer · 2024–2026",
+        "title": "Less manual entry, better follow-up",
+        "body": "Some data was entered by hand and conversations were spread across several tools. I automated data ingestion and brought those channels into the internal CRM. I also built complete features, from the database to the screen."
+      },
+      "upc": {
+        "role": "Research and development · 2025–2026",
+        "title": "How to tell if a model's code is well built",
+        "body": "In Barcelona I worked on a tool that reviews the code in machine learning projects and measures its quality. I developed part of the analysis and redesigned the interface to make it easier for researchers to use."
+      }
+    }
   },
   "about": {
-    "sectionTitle": "A little about who I am",
-    "body": "I like building software with intent: products that solve real problems, feel clear to the people using them, and can evolve without becoming fragile. I work well where engineering, product judgment, and operational improvement meet.",
+    "sectionTitle": "A little about me",
+    "body": "I started out in cybersecurity, spent time in research in Barcelona, and now work across product, automation and AI. I use software every day and still catch myself asking, “Why does it do that?” Outside work I follow the UFC and share what I learn on Betooxx Dev.",
     "pillars": {
-      "product": {
-        "title": "Product engineering",
-        "body": "I think from architecture and data through interaction, performance, and delivery."
+      "understand": {
+        "title": "I ask first",
+        "body": "I want to know how it's done today and where it gets stuck. The code comes later."
       },
-      "taste": {
-        "title": "Design judgment",
-        "body": "I care about spacing, hierarchy, and motion so interfaces feel calm."
+      "clarity": {
+        "title": "I care about what you see",
+        "body": "A clear screen saves explanations. I spend time on the words, the order and the details."
       },
-      "systems": {
-        "title": "Systems and process",
-        "body": "I like turning complex operations into simple, measurable, maintainable flows."
+      "ownership": {
+        "title": "I own my mistakes",
+        "body": "Production breaks sometimes. If it was me, I speak up and help fix it."
       }
     }
   },
   "certifications": {
-    "sectionTitle": "My certifications",
-    "description": "Verified credentials in cloud architecture, AWS foundations, networking, and cybersecurity.",
-    "providerLabel": "Credly",
+    "sectionTitle": "Certifications",
+    "description": "Cloud, networking and cybersecurity courses with AWS Academy and Cisco. You can verify each one on Credly.",
     "verifyLabel": "View {name} on Credly"
   },
   "contact": {
-    "title1": "Got a project",
-    "title2": "in mind?",
-    "description": "Tell me about your idea on WhatsApp or find me on social media.",
+    "title": "Got something in mind?",
+    "description": "Tell me what you want to build or which process is eating up your time. Reach out whichever way suits you.",
     "whatsappLabel": "Message me on WhatsApp",
-    "socialLabel": "Social",
-    "ctaLinkedIn": "Connect on LinkedIn",
-    "ctaX": "DM on X"
+    "emailLabel": "Send me an email",
+    "socialLabel": "You can also find me on"
   },
   "footer": {
+    "exploreHeading": "Explore",
     "contactHeading": "Contact",
-    "socialHeading": "Social",
     "craftedLabel": "Made in Mexico 🇲🇽",
     "copyright": "© 2026 Alberto Avendaño. All rights reserved."
   },

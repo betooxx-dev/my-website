@@ -13,7 +13,7 @@ for (const prefix of ["", "/en"]) {
           external.push(request.url());
       });
       await page.goto(prefix || "/");
-      const section = page.locator("#projects + #personal-projects");
+      const section = page.locator("#experience + #personal-projects");
       await expect(section.getByRole("heading", { level: 2 })).toHaveText(
         prefix ? "Personal projects" : "Proyectos personales",
       );

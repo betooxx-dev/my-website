@@ -2,7 +2,6 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import SocialLinks from "@/components/shared/SocialLinks";
 import TiltCard from "@/components/shared/TiltCard";
-import { siteProfile } from "@/config/site-profile";
 
 export default async function HeroSection() {
   const t = await getTranslations("hero");
@@ -19,9 +18,9 @@ export default async function HeroSection() {
         className="absolute inset-x-0 top-0 h-40 bg-[linear-gradient(180deg,rgba(250,250,249,0.86),transparent)]"
       />
 
-      <div className="relative z-10 mx-auto grid min-h-dvh w-full max-w-5xl grid-cols-1 items-center gap-12 px-6 pb-16 pt-32 sm:px-10 md:grid-cols-[minmax(300px,420px)_1fr] md:gap-16 md:px-10 md:pt-36">
+      <div className="relative z-10 mx-auto grid min-h-dvh w-full max-w-5xl grid-cols-1 items-center gap-12 px-6 pb-16 pt-28 sm:px-10 md:grid-cols-[minmax(300px,420px)_1fr] md:gap-16 md:px-10 md:pt-36">
         {/* LEFT — Portrait card */}
-        <div className="hero-card-reveal order-1 mx-auto w-full max-w-[320px] md:order-none md:max-w-none">
+        <div className="hero-card-reveal order-2 mx-auto w-full max-w-[320px] md:order-none md:max-w-none">
           <TiltCard max={4} glare={false} className="group relative">
             <div
               className="relative aspect-[4/5] w-full overflow-hidden rounded-[28px]"
@@ -44,39 +43,17 @@ export default async function HeroSection() {
                 aria-hidden
                 className="absolute inset-0 bg-gradient-to-t from-pine-900/40 via-transparent to-transparent"
               />
-              <div
-                aria-hidden
-                className="absolute inset-x-4 bottom-4 h-px bg-gradient-to-r from-transparent via-mint-50/45 to-transparent"
-              />
             </div>
-
-            {/* Corner brackets — editorial crop marks */}
-            <span
-              aria-hidden
-              className="pointer-events-none absolute -top-2 -left-2 h-5 w-5 border-t border-l border-amber-400/70"
-            />
-            <span
-              aria-hidden
-              className="pointer-events-none absolute -top-2 -right-2 h-5 w-5 border-t border-r border-amber-400/70"
-            />
-            <span
-              aria-hidden
-              className="pointer-events-none absolute -bottom-2 -left-2 h-5 w-5 border-b border-l border-amber-400/70"
-            />
-            <span
-              aria-hidden
-              className="pointer-events-none absolute -bottom-2 -right-2 h-5 w-5 border-b border-r border-amber-400/70"
-            />
           </TiltCard>
 
           {/* Editorial caption below the card */}
-          <p className="mt-5 text-center font-mono text-[10px] tracking-[0.3em] text-mint-50/40 uppercase md:text-left">
+          <p className="mt-5 text-center font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase md:text-left">
             {t("portraitLabel")}
           </p>
         </div>
 
         {/* RIGHT — Editorial type block */}
-        <div className="relative order-2 text-center md:order-none md:text-left">
+        <div className="relative order-1 text-center md:order-none md:text-left">
           {/* Greeting eyebrow */}
           <div className="mb-6 overflow-hidden">
             <div className="hero-text-line flex items-center justify-center gap-3 md:justify-start">
@@ -91,7 +68,7 @@ export default async function HeroSection() {
           <div className="overflow-hidden">
             <div className="hero-text-line hero-lcp-line">
               <h1
-                className="font-heading font-bold leading-[0.9] tracking-[-0.04em] text-mint-50"
+                className="font-heading font-medium leading-[0.9] tracking-[-0.045em] text-mint-50"
                 style={{ fontSize: "clamp(3.5rem, 8vw, 7rem)" }}
               >
                 {t("name")}
@@ -106,12 +83,12 @@ export default async function HeroSection() {
           <div className="overflow-hidden">
             <div className="hero-text-line">
               <p
-                className="font-heading italic text-mint-50/70"
+                className="font-heading italic text-secondary"
                 style={{ fontSize: "clamp(1.25rem, 2.3vw, 2rem)" }}
               >
                 {t("title")}
               </p>
-              <p className="mt-5 max-w-md text-[17px] leading-relaxed text-mint-50/55 md:text-lg mx-auto md:mx-0">
+              <p className="mt-5 max-w-md text-[17px] leading-relaxed text-secondary md:text-lg mx-auto md:mx-0">
                 {t("subtitle")}
               </p>
             </div>
@@ -120,7 +97,7 @@ export default async function HeroSection() {
           <div className="overflow-hidden">
             <div className="hero-text-line mt-8 flex flex-col items-center gap-3 sm:flex-row md:justify-start">
               <a
-                href="#projects"
+                href="#experience"
                 className="group inline-flex min-h-12 items-center justify-center rounded-full bg-amber-400 px-6 text-sm font-semibold text-pine-900 shadow-[0_18px_48px_-22px_rgba(21,128,91,0.6)] transition-all duration-300 hover:bg-amber-300 hover:shadow-[0_22px_54px_-20px_rgba(21,128,91,0.7)] focus:outline-none focus:ring-2 focus:ring-amber-300/60"
               >
                 {t("primaryCta")}
@@ -132,8 +109,8 @@ export default async function HeroSection() {
                 </span>
               </a>
               <a
-                href={`mailto:${siteProfile.email}`}
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-mint-50/18 bg-mint-50/[0.03] px-6 text-sm font-medium text-mint-50/72 backdrop-blur-md transition-all duration-300 hover:border-mint-50/35 hover:bg-mint-50/[0.07] hover:text-mint-50 focus:outline-none focus:ring-2 focus:ring-mint-50/20"
+                href="#contact"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-mint-50/18 bg-mint-50/[0.03] px-6 text-sm font-medium text-secondary backdrop-blur-md transition-all duration-300 hover:border-mint-50/35 hover:bg-mint-50/[0.07] hover:text-mint-50 focus:outline-none focus:ring-2 focus:ring-mint-50/20"
               >
                 {t("secondaryCta")}
               </a>
