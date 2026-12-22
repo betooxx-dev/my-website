@@ -51,10 +51,11 @@
     "greeting": "Hi, I'm",
     "name": "Alberto Avendaño",
     "title": "Software engineer",
-    "subtitle": "I build web products, integrations and AI tools that take repetitive work off people's plates. Before I write any code, I like to understand how the whole process works.",
+    "subtitle": "I build web products, integrations and AI tools that take repetitive work off people's plates.",
+    "subtitleDetail": "Before I write any code, I like to understand how the whole process works.",
     "primaryCta": "See my work",
     "secondaryCta": "Get in touch",
-    "bannerAlt": "Photo of Alberto in Ireland",
+    "bannerAlt": "Photo of Alberto Avendaño",
     "portraitLabel": "Cliffs of Moher, Ireland · 2025"
   },
   "experience": {
@@ -110,7 +111,6 @@
   "contact": {
     "title": "Got something in mind?",
     "description": "Tell me what you want to build or which process is eating up your time. Reach out whichever way suits you.",
-    "whatsappLabel": "Message me on WhatsApp",
     "emailLabel": "Send me an email",
     "socialLabel": "You can also find me on"
   },

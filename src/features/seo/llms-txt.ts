@@ -23,6 +23,6 @@ The website is available in Spanish and English. It presents Alberto's professio
 
 ## Optional
 
-- [Contact](${base}/#contact): WhatsApp and social contact options.
+- [Contact](${base}/#contact): Email and social contact options.
 `;
 }
