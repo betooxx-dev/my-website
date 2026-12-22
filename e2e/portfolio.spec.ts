@@ -44,6 +44,14 @@ test("keeps Spanish canonical URLs independent of language preferences", async (
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
 });
 
+test("jumps from the company strip to its work card", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('a[href="#work-upc"]').first().focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#work-upc")).toBeInViewport();
+  await expect(page).toHaveURL(/#work-upc$/);
+});
+
 test("does not link to the blog in production", async ({ page }) => {
   for (const path of ["/", "/en"]) {
     await page.goto(path);

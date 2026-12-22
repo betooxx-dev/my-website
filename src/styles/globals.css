@@ -307,7 +307,8 @@ html {
     animation-play-state: running;
   }
 
-  .desktop-marquee-pause:hover .desktop-marquee-track {
+  .desktop-marquee-pause:hover .desktop-marquee-track,
+  .desktop-marquee-pause:focus-within .desktop-marquee-track {
     animation-play-state: paused;
   }
 }
