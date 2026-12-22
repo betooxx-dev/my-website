@@ -12,6 +12,7 @@ export default function CompanyMark({ id }: { id: CompanyId }) {
         width={96}
         height={96}
         draggable={false}
+        loading="eager"
         className={`h-full ${mark}`}
       />
     </span>

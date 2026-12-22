@@ -4,25 +4,21 @@ export function hasDragged(startX: number, currentX: number) {
   return Math.abs(currentX - startX) > DRAG_THRESHOLD_PX;
 }
 
-export function normalizeInfiniteScroll({
-  scrollLeft,
-  scrollWidth,
+/** Animation time after moving the track `deltaPx` to the left, wrapped to one loop. */
+export function seekLoop({
+  time,
+  deltaPx,
+  loopWidth,
+  duration,
 }: {
-  scrollLeft: number;
-  scrollWidth: number;
+  time: number;
+  deltaPx: number;
+  loopWidth: number;
+  duration: number;
 }) {
-  const half = scrollWidth / 2;
-  if (half <= 0) {
-    return scrollLeft;
+  if (loopWidth <= 0 || duration <= 0) {
+    return time;
   }
-
-  if (scrollLeft >= half) {
-    return scrollLeft - half;
-  }
-
-  if (scrollLeft < 0) {
-    return scrollLeft + half;
-  }
-
-  return scrollLeft;
+  const next = (time + (deltaPx / loopWidth) * duration) % duration;
+  return next < 0 ? next + duration : next;
 }

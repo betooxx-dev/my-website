@@ -297,25 +297,32 @@ html {
   }
 }
 
+.marquee-track {
+  animation: marquee 55s linear infinite;
+  will-change: transform;
+}
+
 @media (min-width: 1024px) {
-  .desktop-marquee-track {
-    animation: marquee 34s linear infinite;
-    animation-play-state: paused;
+  .marquee-track {
+    animation-duration: 34s;
   }
+}
 
-  .desktop-marquee-active .desktop-marquee-track {
-    animation-play-state: running;
-  }
-
-  .desktop-marquee-pause:hover .desktop-marquee-track,
-  .desktop-marquee-pause:focus-within .desktop-marquee-track {
+/* Touch keeps :hover after a tap, so only real pointers pause on hover. */
+@media (hover: hover) {
+  .marquee:hover .marquee-track {
     animation-play-state: paused;
   }
 }
 
+.marquee:has(:focus-visible) .marquee-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .desktop-marquee-track {
+  .marquee-track {
     animation: none;
+    will-change: auto;
   }
 }
 

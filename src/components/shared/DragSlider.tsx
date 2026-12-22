@@ -1,232 +1,166 @@
 "use client";
 
 import {
+  type FocusEvent,
   type PointerEvent,
   type ReactNode,
-  useCallback,
   useEffect,
   useRef,
-  useState,
 } from "react";
-import { hasDragged, normalizeInfiniteScroll } from "./infinite-slider";
+import { hasDragged, seekLoop } from "./infinite-slider";
 
 interface DragSliderProps {
   children: ReactNode;
   gapClassName?: string;
-  speed?: number;
   className?: string;
-  marqueeDesktop?: boolean;
   "aria-label"?: string;
 }
 
-type SliderPointerEvent = PointerEvent<HTMLElement>;
+/** How quickly a flick settles back to the marquee's own speed. */
+const GLIDE_MS = 325;
+const FOCUS_MARGIN_PX = 64;
 
+/**
+ * The movement is a CSS transform animation (`.marquee-track`), so it starts
+ * with the first paint and keeps running while the main thread is busy.
+ * JavaScript only seeks that animation while someone drags it.
+ */
 export default function DragSlider({
   children,
   gapClassName = "gap-12",
-  speed = 0.5,
   className = "",
-  marqueeDesktop = false,
   "aria-label": ariaLabel,
 }: DragSliderProps) {
-  const scrollerRef = useRef(null as HTMLElement | null);
-  const firstCopyRef = useRef(null as HTMLDivElement | null);
-  const rafRef = useRef(null as number | null);
-  const halfWidthRef = useRef(0);
-  const pausedRef = useRef(false);
-  const touchingRef = useRef(false);
-  const dragging = useRef(false);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const glideRef = useRef(0);
   const moved = useRef(false);
-  const startX = useRef(0);
-  const startScroll = useRef(0);
-  const [isVisible, setIsVisible] = useState(false);
+  const drag = useRef<{
+    startX: number;
+    lastX: number;
+    lastAt: number;
+    velocity: number;
+  } | null>(null);
 
-  useEffect(() => {
-    const el = scrollerRef.current;
-    if (!el) {
-      return;
-    }
+  useEffect(() => () => cancelAnimationFrame(glideRef.current), []);
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const desktop = window.matchMedia("(min-width: 1024px)");
-    const updateWidth = () => {
-      halfWidthRef.current = firstCopyRef.current?.offsetWidth ?? 0;
+  /** Undefined when reduced motion turns the animation off. */
+  const getLoop = () => {
+    const track = trackRef.current;
+    const animation = track?.getAnimations()[0];
+    if (!track || !animation) return undefined;
+    return {
+      animation,
+      loopWidth: track.offsetWidth / 2,
+      duration: Number(animation.effect?.getComputedTiming().duration),
     };
-    updateWidth();
-    const resizeObserver = new ResizeObserver(updateWidth);
-    if (firstCopyRef.current) {
-      resizeObserver.observe(firstCopyRef.current);
-    }
+  };
 
-    const tick = () => {
-      if (
-        !pausedRef.current &&
-        !touchingRef.current &&
-        !dragging.current &&
-        halfWidthRef.current > 0
-      ) {
-        el.scrollLeft = normalizeInfiniteScroll({
-          scrollLeft: el.scrollLeft + speed,
-          scrollWidth: halfWidthRef.current * 2,
-        });
+  const moveBy = (deltaPx: number) => {
+    const loop = getLoop();
+    if (!loop) return;
+    const { animation, loopWidth, duration } = loop;
+    const time = Number(animation.currentTime);
+    animation.currentTime = seekLoop({ time, deltaPx, loopWidth, duration });
+  };
+
+  const glide = (velocity: number) => {
+    const loop = getLoop();
+    if (!loop) return;
+    const cruise = loop.loopWidth / loop.duration;
+    let extra = velocity - cruise;
+    let last = performance.now();
+    const step = (now: number) => {
+      const elapsed = Math.max(0, now - last);
+      last = now;
+      extra *= Math.exp(-elapsed / GLIDE_MS);
+      if (Math.abs(extra) < cruise / 4) {
+        loop.animation.playbackRate = 1;
+        return;
       }
-      rafRef.current = requestAnimationFrame(tick);
+      moveBy((cruise + extra) * elapsed);
+      glideRef.current = requestAnimationFrame(step);
     };
+    glideRef.current = requestAnimationFrame(step);
+  };
 
-    let visible = false;
-    let pageScrolling = false;
-    let scrollResumeTimer: ReturnType<typeof setTimeout> | null = null;
-    const updateAnimation = () => {
-      const shouldRun =
-        visible &&
-        !pageScrolling &&
-        !document.hidden &&
-        !reducedMotion.matches &&
-        !(marqueeDesktop && desktop.matches);
-      if (shouldRun && rafRef.current === null) {
-        rafRef.current = requestAnimationFrame(tick);
-      } else if (!shouldRun && rafRef.current !== null) {
-        cancelAnimationFrame(rafRef.current);
-        rafRef.current = null;
-      }
-    };
-    const visibilityObserver = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      setIsVisible(visible);
-      updateAnimation();
-    });
-    const onPageScroll = () => {
-      pageScrolling = true;
-      updateAnimation();
-      if (scrollResumeTimer !== null) {
-        clearTimeout(scrollResumeTimer);
-      }
-      scrollResumeTimer = setTimeout(() => {
-        pageScrolling = false;
-        updateAnimation();
-      }, 150);
-    };
-    visibilityObserver.observe(el);
-    window.addEventListener("scroll", onPageScroll, { passive: true });
-    document.addEventListener("visibilitychange", updateAnimation);
-    reducedMotion.addEventListener("change", updateAnimation);
-    desktop.addEventListener("change", updateAnimation);
-
-    return () => {
-      visibilityObserver.disconnect();
-      resizeObserver.disconnect();
-      window.removeEventListener("scroll", onPageScroll);
-      if (scrollResumeTimer !== null) {
-        clearTimeout(scrollResumeTimer);
-      }
-      document.removeEventListener("visibilitychange", updateAnimation);
-      reducedMotion.removeEventListener("change", updateAnimation);
-      desktop.removeEventListener("change", updateAnimation);
-      if (rafRef.current !== null) {
-        cancelAnimationFrame(rafRef.current);
-        rafRef.current = null;
-      }
-    };
-  }, [marqueeDesktop, speed]);
-
-  const normalizeScroll = useCallback(() => {
-    const el = scrollerRef.current;
-    if (!el) {
-      return;
-    }
-
-    const normalized = normalizeInfiniteScroll({
-      scrollLeft: el.scrollLeft,
-      scrollWidth: halfWidthRef.current * 2,
-    });
-    if (normalized !== el.scrollLeft) {
-      el.scrollLeft = normalized;
-    }
-  }, []);
-
-  const onPointerDown = (event: SliderPointerEvent) => {
-    const el = scrollerRef.current;
-    if (!el) {
-      return;
-    }
-    if (event.pointerType !== "mouse") {
-      touchingRef.current = true;
-      return;
-    }
-
-    dragging.current = true;
+  const onPointerDown = (event: PointerEvent<HTMLElement>) => {
+    if (event.button !== 0) return;
     moved.current = false;
-    startX.current = event.clientX;
-    startScroll.current = el.scrollLeft;
+    drag.current = {
+      startX: event.clientX,
+      lastX: event.clientX,
+      lastAt: event.timeStamp,
+      velocity: 0,
+    };
   };
 
-  const onPointerMove = (event: SliderPointerEvent) => {
-    const el = scrollerRef.current;
-    if (!el || event.pointerType !== "mouse" || !dragging.current) {
-      return;
-    }
-
-    const delta = event.clientX - startX.current;
-    if (hasDragged(startX.current, event.clientX)) {
+  const onPointerMove = (event: PointerEvent<HTMLElement>) => {
+    const state = drag.current;
+    if (!state) return;
+    if (!moved.current) {
+      if (!hasDragged(state.startX, event.clientX)) return;
+      const animation = getLoop()?.animation;
+      if (!animation) return;
+      // Take over only for a real drag, so page scrolls never stall the strip.
       moved.current = true;
-      if (!el.hasPointerCapture(event.pointerId)) {
-        el.setPointerCapture(event.pointerId);
-      }
+      cancelAnimationFrame(glideRef.current);
+      animation.playbackRate = 0;
+      event.currentTarget.setPointerCapture(event.pointerId);
     }
-    el.scrollLeft = startScroll.current - delta;
-    normalizeScroll();
+    const deltaPx = state.lastX - event.clientX;
+    const elapsed = Math.max(1, event.timeStamp - state.lastAt);
+    state.velocity = 0.7 * (deltaPx / elapsed) + 0.3 * state.velocity;
+    state.lastX = event.clientX;
+    state.lastAt = event.timeStamp;
+    moveBy(deltaPx);
   };
 
-  const endDrag = (event: SliderPointerEvent) => {
-    const el = scrollerRef.current;
-    if (!el) {
-      return;
-    }
+  const endDrag = (event: PointerEvent<HTMLElement>) => {
+    const state = drag.current;
+    drag.current = null;
+    if (!state || !moved.current) return;
+    const held = event.timeStamp - state.lastAt > 80;
+    glide(held ? 0 : state.velocity);
+  };
 
-    dragging.current = false;
-    touchingRef.current = false;
-    normalizeScroll();
-    if (el.hasPointerCapture(event.pointerId)) {
-      el.releasePointerCapture(event.pointerId);
-    }
+  const onFocus = (event: FocusEvent<HTMLElement>) => {
+    const loop = getLoop();
+    const { target } = event;
+    if (!loop || !target.matches(":focus-visible")) return;
+    // The strip pauses on keyboard focus; bring the focused item into view.
+    cancelAnimationFrame(glideRef.current);
+    loop.animation.playbackRate = 1;
+    loop.animation.currentTime = seekLoop({
+      ...loop,
+      time: 0,
+      deltaPx: target.offsetLeft - FOCUS_MARGIN_PX,
+    });
   };
 
   return (
     <section
-      ref={scrollerRef}
       aria-label={ariaLabel}
-      className={`mask-fade-edges hide-scrollbar relative cursor-grab overflow-x-auto overscroll-x-contain active:cursor-grabbing ${
-        marqueeDesktop
-          ? `desktop-marquee-pause lg:cursor-default lg:overflow-hidden lg:active:cursor-default ${isVisible ? "desktop-marquee-active" : ""}`
-          : ""
-      } ${className}`}
+      className={`marquee mask-fade-edges hide-scrollbar relative cursor-grab touch-pan-y overflow-hidden active:cursor-grabbing motion-reduce:cursor-auto motion-reduce:touch-auto motion-reduce:overflow-x-auto ${className}`}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
+      onFocus={onFocus}
+      onScroll={(event) => {
+        // Focusing a link scrolls this box natively; the animation owns the offset.
+        if (getLoop()) event.currentTarget.scrollLeft = 0;
+      }}
       onClickCapture={(event) => {
-        if (moved.current) {
+        // Keyboard clicks have no detail and never end a drag.
+        if (moved.current && event.detail !== 0) {
           event.preventDefault();
           event.stopPropagation();
         }
         moved.current = false;
       }}
-      onMouseEnter={() => {
-        pausedRef.current = true;
-      }}
-      onMouseLeave={() => {
-        pausedRef.current = false;
-      }}
     >
-      <div
-        className={`flex w-max items-stretch ${
-          marqueeDesktop ? "desktop-marquee-track" : ""
-        }`}
-      >
-        <div
-          ref={firstCopyRef}
-          className={`flex shrink-0 items-stretch ${gapClassName}`}
-        >
+      <div ref={trackRef} className="marquee-track flex w-max items-stretch">
+        <div className={`flex shrink-0 items-stretch ${gapClassName}`}>
           {children}
           <span className="w-0 shrink-0" aria-hidden="true" />
         </div>
