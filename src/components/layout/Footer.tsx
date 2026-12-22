@@ -28,7 +28,7 @@ export default async function Footer() {
 
   const links = [
     { href: "#experience", label: navT("experience") },
-    { href: "#projects", label: navT("projects") },
+    { href: "#personal-projects", label: navT("projects") },
     { href: "#certifications", label: navT("certifications") },
     { href: "#contact", label: navT("contact") },
   ];
@@ -52,7 +52,7 @@ export default async function Footer() {
           <div className="grid grid-cols-2 gap-10 text-center sm:gap-16 md:text-left">
             <div className="flex flex-col gap-3">
               <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
-                {footerT("socialHeading")}
+                {footerT("exploreHeading")}
               </p>
               {links.map((link) => (
                 <Link

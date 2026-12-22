@@ -44,6 +44,14 @@ test("keeps Spanish canonical URLs independent of language preferences", async (
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
 });
 
+test("does not link to the blog in production", async ({ page }) => {
+  for (const path of ["/", "/en"]) {
+    await page.goto(path);
+    await expect(page.locator("main")).toBeVisible();
+    await expect(page.locator('a[href$="/blog"]')).toHaveCount(0);
+  }
+});
+
 test("navigates from the blog to a portfolio section", async ({ page }) => {
   await page.goto("/blog");
   await page.getByRole("link", { name: "Experiencia" }).first().click();

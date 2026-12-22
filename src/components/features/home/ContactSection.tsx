@@ -27,7 +27,7 @@ export default async function ContactSection() {
   return (
     <section
       id="contact"
-      className="flex min-h-dvh scroll-mt-24 items-center border-t border-border px-4 py-24 sm:px-6"
+      className="scroll-mt-20 border-t border-border px-4 py-16 sm:px-6 sm:py-24"
     >
       <ScrollReveal className="mx-auto w-full max-w-6xl">
         <div className="relative overflow-hidden rounded-[2.5rem] border border-border bg-card px-6 py-16 text-center sm:px-12 sm:py-24">
@@ -36,13 +36,13 @@ export default async function ContactSection() {
             aria-hidden
           />
           <div
-            className="pointer-events-none absolute left-1/2 top-0 h-72 w-[40rem] max-w-full -translate-x-1/2 -translate-y-1/3 rounded-full bg-primary/25 blur-3xl"
+            className="pointer-events-none absolute left-1/2 top-0 h-72 w-[40rem] max-w-full -translate-x-1/2 -translate-y-1/3 rounded-full bg-primary/10 blur-3xl"
             aria-hidden
           />
 
           <div className="relative flex flex-col items-center">
             <h2 className="mx-auto max-w-2xl text-balance font-heading text-4xl leading-[1.05] tracking-tight text-foreground sm:text-6xl">
-              {t("title1")} {t("title2")}
+              {t("title")}
             </h2>
             <p className="mx-auto mt-5 max-w-md text-pretty text-base leading-relaxed text-muted-foreground">
               {t("description")}
@@ -59,31 +59,19 @@ export default async function ContactSection() {
                 <WhatsAppIcon />
                 {t("whatsappLabel")}
               </a>
+              <a
+                href={`mailto:${siteProfile.email}`}
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-border bg-background/70 px-6 text-sm font-medium text-foreground transition-colors hover:border-primary/50 focus:outline-none focus:ring-2 focus:ring-ring/50"
+              >
+                {t("emailLabel")}
+              </a>
             </div>
 
             <div className="mt-10 flex flex-col items-center gap-3">
-              <p className="text-xs uppercase tracking-widest text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 {t("socialLabel")}
               </p>
               <SocialLinks tone="dark" />
-              <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
-                <a
-                  href={siteProfile.social.linkedin.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full border border-border bg-background/70 px-4 py-2 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring/50"
-                >
-                  {t("ctaLinkedIn")}
-                </a>
-                <a
-                  href={siteProfile.social.x.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full border border-border bg-background/70 px-4 py-2 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring/50"
-                >
-                  {t("ctaX")}
-                </a>
-              </div>
             </div>
           </div>
         </div>

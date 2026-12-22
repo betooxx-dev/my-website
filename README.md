@@ -10,7 +10,7 @@ Ver [AGENTS.md](./AGENTS.md) para el detalle de convenciones, pre-commit hooks y
 
 ## Blog provisional
 
-El blog público se sirve desde archivos Markdown en `content/blog/es/` y `content/blog/en/`, también en producción. Consulta [content/blog/README.md](content/blog/README.md) para crear artículos. Studio está deshabilitado mientras se usa este flujo. No hace falta levantar Argos ni PostgreSQL para desarrollar el sitio.
+El blog público se sirve desde archivos Markdown en `content/blog/es/` y `content/blog/en/`, también en producción. Consulta [content/blog/README.md](content/blog/README.md) para crear artículos. La navegación de producción no enlaza al blog por ahora; las rutas siguen accesibles por URL. Studio está deshabilitado mientras se usa este flujo. No hace falta levantar Argos ni PostgreSQL para desarrollar el sitio.
 
 Para probar las tres publicaciones de ejemplo por idioma en Vercel, configura `SHOW_DEMO_BLOG_POSTS=true` en el entorno Production y despliega de nuevo. La variable ausente o en `false` las oculta. Los artículos de prueba llevan `noindex` y quedan fuera del sitemap.
 

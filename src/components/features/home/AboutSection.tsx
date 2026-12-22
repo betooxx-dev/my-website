@@ -60,46 +60,46 @@ export default async function AboutSection() {
   const t = await getTranslations("about");
   const pillars = [
     {
-      icon: <LayersIcon />,
-      title: t("pillars.product.title"),
-      body: t("pillars.product.body"),
-    },
-    {
       icon: <CompassIcon />,
-      title: t("pillars.taste.title"),
-      body: t("pillars.taste.body"),
+      title: t("pillars.understand.title"),
+      body: t("pillars.understand.body"),
     },
     {
       icon: <PenIcon />,
-      title: t("pillars.systems.title"),
-      body: t("pillars.systems.body"),
+      title: t("pillars.clarity.title"),
+      body: t("pillars.clarity.body"),
+    },
+    {
+      icon: <LayersIcon />,
+      title: t("pillars.ownership.title"),
+      body: t("pillars.ownership.body"),
     },
   ];
 
   return (
     <section
       id="about"
-      className="flex min-h-dvh scroll-mt-24 items-center border-t border-border py-24"
+      className="scroll-mt-20 border-t border-border py-16 sm:py-24"
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-          <ScrollReveal className="text-center lg:text-left">
+          <ScrollReveal>
             <h2 className="text-balance font-heading text-4xl leading-tight tracking-tight text-foreground sm:text-5xl">
               {t("sectionTitle")}
             </h2>
           </ScrollReveal>
 
-          <div className="text-center lg:text-left">
+          <div>
             <ScrollReveal delay={0.1}>
               <p className="text-pretty text-lg leading-relaxed text-foreground/90">
                 {t("body")}
               </p>
             </ScrollReveal>
 
-            <div className="mt-10 grid gap-4 sm:grid-cols-3">
+            <div className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-6">
               {pillars.map((pillar, index) => (
                 <ScrollReveal key={pillar.title} delay={0.16 + index * 0.06}>
-                  <div className="flex h-full flex-col items-center rounded-2xl border border-border bg-card/40 p-5 text-center transition-colors hover:border-primary/50 sm:items-start sm:text-left">
+                  <div className="h-full border-t border-border pt-5">
                     <span className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
                       {pillar.icon}
                     </span>

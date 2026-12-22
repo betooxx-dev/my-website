@@ -1,7 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -22,6 +22,14 @@ const fontSans = Inter({
 const fontMono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const fontDisplay = Newsreader({
+  variable: "--font-display",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
   display: "swap",
 });
 
@@ -78,9 +86,13 @@ export default async function RootLayout({
   setRequestLocale(locale);
 
   return (
-    <html data-scroll-behavior="smooth" lang={locale}>
+    <html
+      data-scroll-behavior="smooth"
+      lang={locale}
+      className={`${fontSans.variable} ${fontMono.variable} ${fontDisplay.variable}`}
+    >
       <body
-        className={`${fontSans.variable} ${fontMono.variable} bg-background text-foreground antialiased overflow-x-hidden`}
+        className="bg-background text-foreground antialiased overflow-x-hidden"
         suppressHydrationWarning
       >
         <NextIntlClientProvider>

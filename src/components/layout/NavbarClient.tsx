@@ -93,7 +93,7 @@ export default function NavbarClient({
 
   function renderDesktopLink(link: NavLink) {
     const className =
-      "rounded-full px-3.5 py-2 text-[13px] font-medium text-mint-50/62 transition-colors duration-300 hover:text-mint-50 focus:text-mint-50 focus:outline-none";
+      "rounded-full px-3.5 py-2 text-[13px] font-medium text-secondary transition-colors duration-300 hover:text-mint-50 focus-visible:text-mint-50 focus-visible:outline-2 focus-visible:outline-ring";
 
     if (link.href.startsWith("/")) {
       return (

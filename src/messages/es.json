@@ -34,8 +34,8 @@
     }
   },
   "metadata": {
-    "title": "Alberto Avendaño | Ingeniero de Software",
-    "description": "Sitio web de Alberto Avendaño, ingeniero de software especializado en productos digitales, sistemas internos y mejora operativa para organizaciones.",
+    "title": "Alberto Avendaño | Ingeniero de software",
+    "description": "Soy Alberto Avendaño, ingeniero de software. Construyo productos web, integraciones y herramientas con IA para quitarle trabajo repetitivo a la gente.",
     "siteLabel": "SITIO WEB"
   },
   "navbar": {
@@ -50,59 +50,73 @@
   "hero": {
     "greeting": "Hola, soy",
     "name": "Alberto Avendaño",
-    "title": "Ingeniero de Software",
-    "subtitle": "Diseño y construyo productos digitales, sistemas internos y experiencias web que convierten operaciones complejas en software claro y mantenible.",
-    "primaryCta": "Ver proyectos",
-    "secondaryCta": "Escribirme",
+    "title": "Ingeniero de software",
+    "subtitle": "Construyo productos web, integraciones y herramientas con IA para quitarle trabajo repetitivo a la gente. Antes de escribir código, me gusta entender cómo funciona el proceso completo.",
+    "primaryCta": "Ver mi trabajo",
+    "secondaryCta": "Escríbeme",
     "bannerAlt": "Fotografía de Alberto en Irlanda",
     "portraitLabel": "Acantilados de Moher, Irlanda · 2025"
   },
   "experience": {
-    "sectionTitle": "Empresas donde he colaborado"
-  },
-  "projects": {
-    "sectionTitle": "Trabajo seleccionado",
-    "loaderLabel": "Kiwi caminando mientras se actualizan los proyectos",
-    "statusLabel": "En construcción",
-    "statusTitle": "Proyectos actualizándose",
-    "statusDescription": "Estoy preparando nuevos casos de estudio para mostrar mejor el proceso, las decisiones y el impacto detrás de cada proyecto."
+    "companiesLabel": "Empresas donde he trabajado",
+    "sectionTitle": "En qué he trabajado",
+    "description": "El problema que había en cada lugar y lo que me tocó hacer.",
+    "cases": {
+      "aeromexico": {
+        "role": "AI Engineer · 2026",
+        "title": "Agentes de IA con límites claros",
+        "body": "Un agente que conversa con personas también tiene que saber cuándo detenerse. Migré uno a AWS AgentCore, validado en desarrollo, y trabajé en los controles que revisan lo que entra y lo que sale antes de usar una herramienta o dar una respuesta."
+      },
+      "handbook": {
+        "role": "AI Full Stack Engineer · 2026",
+        "title": "Procesos de empresa que avanzan con IA y con personas",
+        "body": "La información de un mismo proceso estaba repartida entre correos, PDF, ERP y CRM. Conecté Outlook, Odoo y Zoho con la plataforma y trabajé en el motor que ejecuta cada paso, para saber siempre qué pasó y a quién le toca seguir."
+      },
+      "agora": {
+        "role": "Full Stack Engineer · 2024–2026",
+        "title": "Menos captura manual, mejor seguimiento",
+        "body": "Había datos que se capturaban a mano y conversaciones repartidas en varias herramientas. Automaticé la ingesta y llevé esos canales al CRM interno. También construí funciones completas, desde la base de datos hasta la pantalla."
+      },
+      "upc": {
+        "role": "Investigación y desarrollo · 2025–2026",
+        "title": "Cómo saber si el código de un modelo está bien hecho",
+        "body": "En Barcelona trabajé en una herramienta que revisa el código de proyectos de machine learning y mide su calidad. Desarrollé parte del análisis y rediseñé la interfaz para que fuera más fácil de usar para los investigadores."
+      }
+    }
   },
   "about": {
     "sectionTitle": "Un poco de quién soy",
-    "body": "Me gusta construir software con intención: productos que resuelven problemas reales, se sienten claros para quien los usa y pueden evolucionar sin volverse frágiles. Trabajo bien en la intersección entre ingeniería, criterio de producto y mejora operativa.",
+    "body": "Empecé en ciberseguridad, pasé por la investigación en Barcelona y hoy trabajo entre producto, automatización e IA. Uso software todos los días y todavía me pregunto «¿por qué hace eso?». Fuera del trabajo sigo la UFC y comparto lo que aprendo en Betooxx Dev.",
     "pillars": {
-      "product": {
-        "title": "Ingeniería de producto",
-        "body": "Pienso desde arquitectura y datos hasta interacción, rendimiento y entrega."
+      "understand": {
+        "title": "Primero pregunto",
+        "body": "Quiero saber cómo se hace hoy y dónde se atora. El código viene después."
       },
-      "taste": {
-        "title": "Criterio visual",
-        "body": "Cuido espaciado, jerarquía y movimiento para que la interfaz se sienta tranquila."
+      "clarity": {
+        "title": "Cuido lo que se ve",
+        "body": "Una pantalla clara ahorra explicaciones. Le dedico tiempo al texto, al orden y a los detalles."
       },
-      "systems": {
-        "title": "Sistemas y procesos",
-        "body": "Me interesa convertir operación compleja en flujos simples, medibles y mantenibles."
+      "ownership": {
+        "title": "Me hago cargo",
+        "body": "Los errores en producción pasan. Si uno es mío, levanto la mano y ayudo a resolverlo."
       }
     }
   },
   "certifications": {
-    "sectionTitle": "Mis certificaciones",
-    "description": "Credenciales verificadas en arquitectura cloud, fundamentos de AWS, redes y ciberseguridad.",
-    "providerLabel": "Credly",
+    "sectionTitle": "Certificaciones",
+    "description": "Cursos de nube, redes y ciberseguridad con AWS Academy y Cisco. Puedes verificar cada uno en Credly.",
     "verifyLabel": "Ver {name} en Credly"
   },
   "contact": {
-    "title1": "¿Tienes un proyecto",
-    "title2": "en mente?",
-    "description": "Cuéntame tu idea por WhatsApp o encuéntrame en mis redes.",
+    "title": "¿Tienes algo en mente?",
+    "description": "Cuéntame qué quieres construir o qué proceso te está quitando tiempo. Escríbeme por donde te quede mejor.",
     "whatsappLabel": "Escríbeme por WhatsApp",
-    "socialLabel": "Social",
-    "ctaLinkedIn": "Conectar en LinkedIn",
-    "ctaX": "Escribir en X"
+    "emailLabel": "Mándame un correo",
+    "socialLabel": "También estoy en"
   },
   "footer": {
+    "exploreHeading": "Explorar",
     "contactHeading": "Contacto",
-    "socialHeading": "Social",
     "craftedLabel": "Hecho en México 🇲🇽",
     "copyright": "© 2026 Alberto Avendaño. Todos los derechos reservados."
   },
