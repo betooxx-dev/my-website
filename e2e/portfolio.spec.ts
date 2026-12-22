@@ -44,12 +44,36 @@ test("keeps Spanish canonical URLs independent of language preferences", async (
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
 });
 
-test("jumps from the company strip to its work card", async ({ page }) => {
+test("links companies to their websites from the strip and the work cards", async ({
+  page,
+}) => {
   await page.goto("/");
-  await page.locator('a[href="#work-upc"]').first().focus();
-  await page.keyboard.press("Enter");
-  await expect(page.locator("#work-upc")).toBeInViewport();
-  await expect(page).toHaveURL(/#work-upc$/);
+  const strip = page.locator(".marquee a:not([inert] a)");
+  await expect(strip).toHaveCount(6);
+  for (const link of await strip.all())
+    await expect(link).toHaveAttribute("href", /^https:\/\//);
+  await expect(
+    page.locator("#experience").getByRole("link", { name: /UPC/ }),
+  ).toHaveAttribute("href", "https://www.upc.edu/es");
+});
+
+test("keeps the company strip moving without scrolling", async ({ page }) => {
+  await page.goto("/");
+  const offset = () =>
+    page
+      .locator(".marquee-track")
+      .evaluate((track) => new DOMMatrix(getComputedStyle(track).transform).e);
+  const start = await offset();
+  await expect.poll(offset).toBeLessThan(start - 10);
+});
+
+test("unfolds the remaining certifications on mobile", async ({ page }) => {
+  await page.setViewportSize({ height: 844, width: 390 });
+  await page.goto("/");
+  const items = page.locator("#certifications li:visible");
+  await expect(items).toHaveCount(5);
+  await page.getByRole("button", { name: "Ver más" }).click();
+  await expect(items).toHaveCount(9);
 });
 
 test("does not link to the blog in production", async ({ page }) => {

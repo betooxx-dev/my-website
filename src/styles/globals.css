@@ -192,15 +192,6 @@ html {
   }
 }
 
-.drop-cap::first-letter {
-  float: left;
-  font-family: var(--font-fraunces), Georgia, serif;
-  font-size: 3.5em;
-  line-height: 0.8;
-  margin-right: 0.1em;
-  color: var(--color-mint-50);
-}
-
 /* Hero text reveal animation */
 .hero-text-line {
   opacity: 0;
@@ -228,29 +219,6 @@ html {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-/* Subtle shimmer for accent elements */
-@keyframes shimmer {
-  0%,
-  100% {
-    opacity: 0.7;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-/* CTA pulse ring */
-@keyframes pulseRing {
-  0% {
-    transform: scale(1);
-    opacity: 0.4;
-  }
-  100% {
-    transform: scale(1.45);
-    opacity: 0;
   }
 }
 
@@ -297,25 +265,32 @@ html {
   }
 }
 
+.marquee-track {
+  animation: marquee 55s linear infinite;
+  will-change: transform;
+}
+
 @media (min-width: 1024px) {
-  .desktop-marquee-track {
-    animation: marquee 34s linear infinite;
-    animation-play-state: paused;
+  .marquee-track {
+    animation-duration: 34s;
   }
+}
 
-  .desktop-marquee-active .desktop-marquee-track {
-    animation-play-state: running;
-  }
-
-  .desktop-marquee-pause:hover .desktop-marquee-track,
-  .desktop-marquee-pause:focus-within .desktop-marquee-track {
+/* Touch keeps :hover after a tap, so only real pointers pause on hover. */
+@media (hover: hover) {
+  .marquee:hover .marquee-track {
     animation-play-state: paused;
   }
 }
 
+.marquee:has(:focus-visible) .marquee-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .desktop-marquee-track {
+  .marquee-track {
     animation: none;
+    will-change: auto;
   }
 }
 
@@ -353,43 +328,6 @@ html {
   background-size: 22px 22px;
 }
 
-/* Floating card — soft paper on a warm white canvas */
-.paper-card {
-  background: color-mix(in oklch, var(--color-pine-900) 94%, white);
-  color: var(--color-mint-50);
-  border-radius: 28px;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.8) inset,
-    0 24px 60px -28px rgba(17, 24, 39, 0.2),
-    0 8px 24px -14px rgba(17, 24, 39, 0.12);
-  transition:
-    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.paper-card-dark {
-  background: color-mix(in oklch, var(--color-pine-900) 88%, white);
-  color: var(--color-mint-50);
-  border: 1px solid color-mix(in oklch, var(--color-mint-50) 10%, transparent);
-  border-radius: 28px;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.85) inset,
-    0 24px 60px -28px rgba(17, 24, 39, 0.18);
-  transition:
-    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.5s ease;
-}
-
-.paper-card-dark:hover {
-  border-color: color-mix(in oklch, var(--color-amber-400) 45%, transparent);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.85) inset,
-    0 30px 80px -28px rgba(17, 24, 39, 0.22),
-    0 0 0 1px color-mix(in oklch, var(--color-amber-400) 12%, transparent),
-    0 0 60px -8px color-mix(in oklch, var(--color-amber-400) 18%, transparent);
-}
-
 /* Aurora — slow-moving green light behind hero / contact */
 @keyframes auroraDrift {
   0%,
@@ -420,17 +358,6 @@ html {
   filter: blur(40px);
   pointer-events: none;
   animation: auroraDrift 16s ease-in-out infinite;
-}
-
-/* WIP spinner arc */
-@keyframes spinArc {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.wip-spinner {
-  animation: spinArc 1.4s linear infinite;
 }
 
 /* Balanced text for headlines */

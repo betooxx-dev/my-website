@@ -23,13 +23,13 @@
         "seo": "Descubre cómo funcionan las apps y la IA que usas a diario. Experimentos y preguntas de Alberto Avendaño sobre ingeniería de software."
       },
       "mma": {
-        "subtitle": "Hablemos de UFC",
+        "subtitle": "Hablemos de MMA",
         "summary": "Sigo la UFC y siempre me quedo con ganas de platicar de la pelea. Aquí comparto mis opiniones, las historias que me enganchan y las preguntas que me dejó la cartelera.",
         "intro": "Las conversaciones de MMA que siempre he querido tener. Te cuento cómo veo una pelea, qué me hizo cambiar de opinión o por qué me importa la historia de un peleador.",
         "story": "A veces se acaba la cartelera y yo todavía tengo para otra hora de conversación. Empecé Betooxx MMA porque me faltaba con quién hablar a fondo de este deporte. Te cuento cómo vi la pelea y quiero saber qué viste tú que a mí se me escapó.",
         "question": "¿Tú cómo lo ves?",
         "invite": "Cuéntame en Instagram qué momento de la pelea te hizo cambiar de opinión.",
-        "seo": "Hablemos de UFC entre aficionados. Opiniones, historias de peleadores y preguntas de Alberto Avendaño para seguir la conversación después de la cartelera."
+        "seo": "Hablemos de MMA entre aficionados. Opiniones, historias de peleadores y preguntas de Alberto Avendaño para seguir la conversación después de la cartelera."
       }
     }
   },
@@ -51,10 +51,11 @@
     "greeting": "Hola, soy",
     "name": "Alberto Avendaño",
     "title": "Ingeniero de software",
-    "subtitle": "Construyo productos web, integraciones y herramientas con IA para quitarle trabajo repetitivo a la gente. Antes de escribir código, me gusta entender cómo funciona el proceso completo.",
+    "subtitle": "Construyo productos web, integraciones y herramientas con IA para quitarle trabajo repetitivo a la gente.",
+    "subtitleDetail": "Antes de escribir código, me gusta entender cómo funciona el proceso completo.",
     "primaryCta": "Ver mi trabajo",
     "secondaryCta": "Escríbeme",
-    "bannerAlt": "Fotografía de Alberto en Irlanda",
+    "bannerAlt": "Fotografía de Alberto Avendaño",
     "portraitLabel": "Acantilados de Moher, Irlanda · 2025"
   },
   "experience": {
@@ -105,12 +106,12 @@
   "certifications": {
     "sectionTitle": "Certificaciones",
     "description": "Cursos de nube, redes y ciberseguridad con AWS Academy y Cisco. Puedes verificar cada uno en Credly.",
-    "verifyLabel": "Ver {name} en Credly"
+    "verifyLabel": "Ver {name} en Credly",
+    "showMore": "Ver más"
   },
   "contact": {
     "title": "¿Tienes algo en mente?",
     "description": "Cuéntame qué quieres construir o qué proceso te está quitando tiempo. Escríbeme por donde te quede mejor.",
-    "whatsappLabel": "Escríbeme por WhatsApp",
     "emailLabel": "Mándame un correo",
     "socialLabel": "También estoy en"
   },

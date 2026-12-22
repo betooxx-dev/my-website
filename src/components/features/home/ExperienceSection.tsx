@@ -55,22 +55,28 @@ export default async function ExperienceSection() {
         <div className="mt-10 grid gap-x-10 gap-y-14 sm:mt-14 md:grid-cols-2">
           {cases.map((item) => (
             <ScrollReveal key={item.id} className="h-full">
-              <article
-                id={`work-${item.id}`}
-                className="group flex h-full scroll-mt-36 flex-col"
-              >
-                <div className="rounded-2xl ring-primary ring-offset-4 ring-offset-background transition-shadow duration-500 group-target:ring-2">
-                  <CaseArt name={item.id} />
-                </div>
-                <div className="mt-5 flex items-center gap-3">
+              <article className="flex h-full flex-col">
+                <CaseArt name={item.id} />
+                <a
+                  href={companies[item.id].href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group mt-5 flex min-h-11 items-center gap-3 self-start rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                >
                   <CompanyMark id={item.id} />
-                  <p className="text-sm leading-snug text-muted-foreground">
-                    <span className="block text-base font-medium text-foreground">
-                      {companies[item.id].name}
+                  <span className="text-sm leading-snug text-muted-foreground">
+                    <span className="block text-base font-medium text-foreground transition-colors group-hover:text-primary">
+                      {companies[item.id].name}{" "}
+                      <span
+                        aria-hidden="true"
+                        className="text-sm text-muted-foreground transition-colors group-hover:text-primary"
+                      >
+                        ↗
+                      </span>
                     </span>
                     {item.role}
-                  </p>
-                </div>
+                  </span>
+                </a>
                 <h3 className="mt-4 text-balance font-heading text-2xl leading-snug tracking-tight text-foreground sm:text-3xl">
                   {item.title}
                 </h3>

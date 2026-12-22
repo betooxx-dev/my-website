@@ -23,13 +23,13 @@
         "seo": "Explore how everyday apps and AI work through software engineering questions and experiments with Alberto Avendaño."
       },
       "mma": {
-        "subtitle": "Let’s talk UFC",
+        "subtitle": "Let’s talk MMA",
         "summary": "I follow the UFC and I always want to keep talking after the fight. Here I share my takes, the stories that draw me in and the questions I’m left with after each card.",
         "intro": "The MMA conversations I’ve always wanted to have. I’ll tell you how I see a fight, what changed my mind or why a fighter’s story matters to me.",
         "story": "Sometimes the card ends and I’ve still got another hour of conversation in me. I started Betooxx MMA because I wanted someone to talk to about this sport in depth. I’ll tell you how I saw the fight, and I want to hear what you noticed that I missed.",
         "question": "What’s your take?",
         "invite": "Tell me on Instagram which moment in the fight changed your mind.",
-        "seo": "Let’s talk UFC, fan to fan. Alberto Avendaño shares opinions, fighter stories and questions to keep the conversation going after the card."
+        "seo": "Let’s talk MMA, fan to fan. Alberto Avendaño shares opinions, fighter stories and questions to keep the conversation going after the card."
       }
     }
   },
@@ -51,10 +51,11 @@
     "greeting": "Hi, I'm",
     "name": "Alberto Avendaño",
     "title": "Software engineer",
-    "subtitle": "I build web products, integrations and AI tools that take repetitive work off people's plates. Before I write any code, I like to understand how the whole process works.",
+    "subtitle": "I build web products, integrations and AI tools that take repetitive work off people's plates.",
+    "subtitleDetail": "Before I write any code, I like to understand how the whole process works.",
     "primaryCta": "See my work",
     "secondaryCta": "Get in touch",
-    "bannerAlt": "Photo of Alberto in Ireland",
+    "bannerAlt": "Photo of Alberto Avendaño",
     "portraitLabel": "Cliffs of Moher, Ireland · 2025"
   },
   "experience": {
@@ -105,12 +106,12 @@
   "certifications": {
     "sectionTitle": "Certifications",
     "description": "Cloud, networking and cybersecurity courses with AWS Academy and Cisco. You can verify each one on Credly.",
-    "verifyLabel": "View {name} on Credly"
+    "verifyLabel": "View {name} on Credly",
+    "showMore": "See more"
   },
   "contact": {
     "title": "Got something in mind?",
     "description": "Tell me what you want to build or which process is eating up your time. Reach out whichever way suits you.",
-    "whatsappLabel": "Message me on WhatsApp",
     "emailLabel": "Send me an email",
     "socialLabel": "You can also find me on"
   },

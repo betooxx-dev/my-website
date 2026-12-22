@@ -1,12 +1,16 @@
-import {
-  hasDragged,
-  normalizeInfiniteScroll,
-} from "@/components/shared/infinite-slider";
+import { hasDragged, seekLoop } from "@/components/shared/infinite-slider";
 
 describe("infinite slider behavior", () => {
-  it("wraps scroll position after the first repeated track", () => {
-    expect(normalizeInfiniteScroll({ scrollLeft: 124, scrollWidth: 200 })).toBe(
-      24,
+  const loop = { loopWidth: 200, duration: 1000 };
+
+  it("wraps past either end of the loop", () => {
+    expect(seekLoop({ ...loop, time: 900, deltaPx: 40 })).toBe(100);
+    expect(seekLoop({ ...loop, time: 100, deltaPx: -40 })).toBe(900);
+  });
+
+  it("keeps its position until the track has a width", () => {
+    expect(seekLoop({ ...loop, loopWidth: 0, time: 100, deltaPx: 40 })).toBe(
+      100,
     );
   });
 

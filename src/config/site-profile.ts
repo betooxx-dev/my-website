@@ -1,12 +1,9 @@
 export const siteProfile = {
+  avatar: "/avatar.jpg",
   email: "avendanoargueta.josealberto@gmail.com",
   firstName: "Alberto",
   image: "/banner-com-02.png",
   name: "Alberto Avendaño",
-  whatsapp: {
-    href: "https://wa.me/529631683016",
-    phone: "+52 963 168 3016",
-  },
   social: {
     facebook: {
       href: "https://www.facebook.com/alberto.avendano.205880",

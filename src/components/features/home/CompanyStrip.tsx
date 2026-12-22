@@ -1,18 +1,9 @@
 import { getTranslations } from "next-intl/server";
 import DragSlider from "@/components/shared/DragSlider";
-import { companies } from "@/config/companies";
+import { type CompanyId, companies } from "@/config/companies";
 import CompanyMark from "./CompanyMark";
 
-/** Companies with a work card link to it; the rest link to their website. */
-const items = [
-  { id: "aeromexico", href: "#work-aeromexico" },
-  { id: "zifra", href: "https://zifra.mx" },
-  { id: "handbook", href: "#work-handbook" },
-  { id: "upc", href: "#work-upc" },
-  { id: "agora", href: "#work-agora" },
-  { id: "hightech", href: "https://htpro.dev" },
-  { id: "tpx", href: "https://tpx.mx" },
-] as const;
+const companyIds = Object.keys(companies) as CompanyId[];
 
 export default async function CompanyStrip() {
   const t = await getTranslations("experience");
@@ -20,32 +11,43 @@ export default async function CompanyStrip() {
   return (
     <div className="border-t border-border py-8">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <DragSlider
-          gapClassName="gap-14"
-          aria-label={t("companiesLabel")}
-          marqueeDesktop
-          speed={0.45}
-        >
-          {items.map(({ id, href }) => {
-            const external = href.startsWith("https:");
+        <DragSlider gapClassName="gap-14" aria-label={t("companiesLabel")}>
+          {companyIds.map((id) => {
+            const company = companies[id];
+            const label = (
+              <>
+                <CompanyMark id={id} />
+                <span className="text-lg font-medium tracking-tight">
+                  {company.name}
+                </span>
+              </>
+            );
+            const layout =
+              "flex min-h-12 shrink-0 select-none items-center gap-3 text-secondary";
+
+            // A company without a live website is shown as plain text.
+            if (!("href" in company)) {
+              return (
+                <span key={id} className={layout}>
+                  {label}
+                </span>
+              );
+            }
             return (
               <a
                 key={id}
-                href={href}
-                target={external ? "_blank" : undefined}
-                rel={external ? "noopener noreferrer" : undefined}
+                href={company.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 draggable={false}
-                className="group flex min-h-12 shrink-0 select-none items-center gap-3 rounded-sm text-secondary transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+                className={`group ${layout} rounded-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring`}
               >
-                <CompanyMark id={id} />
-                <span className="text-lg font-medium tracking-tight">
-                  {companies[id].name}
-                </span>
+                {label}
                 <span
                   aria-hidden="true"
                   className="-ml-1 text-sm text-primary opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
                 >
-                  {external ? "↗" : "↓"}
+                  ↗
                 </span>
               </a>
             );

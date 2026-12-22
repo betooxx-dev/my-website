@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import ScrollReveal from "@/components/shared/ScrollReveal";
+import CertificationList from "./CertificationList";
 
 const certifications = [
   {
@@ -86,42 +87,41 @@ export default async function CertificationsSection() {
           </p>
         </ScrollReveal>
 
-        <ul className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+        <CertificationList moreLabel={t("showMore")}>
           {certifications.map((certification) => (
-            <li key={certification.id} className="border-t border-border">
-              <a
-                href={`https://www.credly.com/badges/${certification.id}/embedded`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t("verifyLabel", { name: certification.name })}
-                className="group flex h-full items-center gap-4 rounded-sm py-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            <a
+              key={certification.id}
+              href={`https://www.credly.com/badges/${certification.id}/embedded`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t("verifyLabel", { name: certification.name })}
+              className="group flex h-full items-center gap-4 rounded-sm py-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            >
+              <Image
+                src={certification.image}
+                alt=""
+                width={56}
+                height={56}
+                sizes="56px"
+                className="size-14 shrink-0 object-contain"
+              />
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-medium leading-snug text-foreground transition-colors group-hover:text-primary">
+                  {certification.name}
+                </span>
+                <span className="mt-1 block text-xs text-muted-foreground">
+                  {certification.issuer}
+                </span>
+              </span>
+              <span
+                aria-hidden="true"
+                className="text-muted-foreground transition-colors group-hover:text-primary"
               >
-                <Image
-                  src={certification.image}
-                  alt=""
-                  width={56}
-                  height={56}
-                  sizes="56px"
-                  className="size-14 shrink-0 object-contain"
-                />
-                <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-medium leading-snug text-foreground transition-colors group-hover:text-primary">
-                    {certification.name}
-                  </span>
-                  <span className="mt-1 block text-xs text-muted-foreground">
-                    {certification.issuer}
-                  </span>
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="text-muted-foreground transition-colors group-hover:text-primary"
-                >
-                  ↗
-                </span>
-              </a>
-            </li>
+                ↗
+              </span>
+            </a>
           ))}
-        </ul>
+        </CertificationList>
       </div>
     </section>
   );

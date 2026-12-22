@@ -47,10 +47,6 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "opengraph.github.com",
-      },
-      {
-        protocol: "https",
         hostname: "images.credly.com",
         pathname: "/images/**",
       },

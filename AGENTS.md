@@ -59,7 +59,7 @@ on:
 
 | Archivo | Qué hace | Cuándo corre |
 |---|---|---|
-| `ci.yml` | Lint (Biome) + Build (Next.js) | Push y PR a `master`/`develop` |
+| `ci.yml` | Lint, typecheck, Jest, build de producción con Playwright (`test:e2e:docker`) y auditoría de dependencias | Push y PR a `master`/`develop` |
 | `line-guardrail.yml` | Detecta archivos que cruzan 500 líneas | Push y PR a `master`/`develop` |
 
 ---
@@ -81,7 +81,7 @@ El hook de pre-commit corre dentro del servicio `web` y bloquea el commit si
 falla cualquiera de estos pasos:
 
 ```
-pnpm run lint   →   pnpm run typecheck   →   ppnpm test --runInBand
+pnpm run lint   →   pnpm run typecheck   →   pnpm test --runInBand
 ```
 
 - **Biome** revisa el repositorio sin reescribir archivos durante el commit.
@@ -112,7 +112,8 @@ Y en el hook usar `test:fast` para no ralentizar el commit.
 ## Tests
 
 La suite cubre i18n, Blog, Studio, SEO, contratos externos y utilidades. Todos
-los tests viven en `src/__tests__/` y se agrupan por dominio.
+los tests de Jest viven en `src/__tests__/` y se agrupan por dominio. Los de
+Playwright están en `e2e/` y corren en CI contra la imagen de producción.
 
 ### Archivos
 
@@ -227,3 +228,21 @@ docs/branch-conventions
 
 - El slug debe ser corto, en minúsculas y con guiones
 - El prefijo debe coincidir con el tipo del commit principal que irá en esa rama
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

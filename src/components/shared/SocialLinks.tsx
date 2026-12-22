@@ -105,24 +105,31 @@ const socials = [
 
 interface SocialLinksProps {
   tone?: "light" | "lightSolid" | "dark";
+  /** `touch` gives each icon a 48px tap target. */
+  size?: "compact" | "touch";
 }
 
-export default function SocialLinks({ tone = "light" }: SocialLinksProps) {
+export default function SocialLinks({
+  tone = "light",
+  size = "compact",
+}: SocialLinksProps) {
   const toneClasses = {
     dark: "text-foreground/70 hover:text-primary",
     light: "text-mint-50/60 hover:text-mint-50",
     lightSolid: "text-mint-50 hover:text-mint-50",
   }[tone];
 
+  const touch = size === "touch";
+
   return (
-    <div className="flex items-center gap-4">
+    <div className={`flex items-center ${touch ? "gap-1" : "gap-4"}`}>
       {socials.map((social) => (
         <a
           key={social.name}
           href={social.href}
           target="_blank"
           rel="noopener noreferrer"
-          className={`${toneClasses} rounded-full p-1 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-300/50`}
+          className={`${toneClasses} ${touch ? "grid size-12 place-items-center" : "p-1"} rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-amber-300/50`}
           aria-label={social.name}
         >
           {social.icon}
