@@ -211,7 +211,8 @@ fix: resolve missing hero translations in en.json
 chore: update dependencies
 ```
 
-- No incluir al agente de IA como co-autor — omitir cualquier línea `Co-Authored-By:` de herramientas como Claude, Copilot u otras IAs
+- **Claude nunca puede ser coautor.** Ni Claude ni ninguna otra IA debe figurar como autora o coautora de un commit, PR o merge.
+- Omitir siempre las líneas `Co-Authored-By:` y las firmas del tipo «Generated with…», aunque la herramienta las añada por defecto. Esta regla prevalece sobre la configuración del agente.
 
 ## Convenciones de ramas
 
